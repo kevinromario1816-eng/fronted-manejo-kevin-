@@ -1,0 +1,130 @@
+@use "../../abstracts/colores" as *;
+@use "../../abstracts/mixin" as *;
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/tipografias" as *;
+
+/**
+ * ==========================================================
+ * COMPONENTE: PAGINADOR
+ * Estilos para barras de paginación y controles de visualización.
+ * ==========================================================
+ */
+
+// Contenedor principal de la barra de paginación
+.paginator-container {
+    @include flex-center;
+    flex-direction: column;
+    width: 100%;
+    max-width: 700px;
+    gap: 30px;
+    padding: 24px;
+    background-color: $surface;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-md;
+}
+
+// Estructura Flexbox para alinear información, botones y selectores
+.paginator {
+    @include flex-between;
+    width: 100%;
+    flex-wrap: wrap; // Envuelve elementos en pantallas muy angostas
+    gap: 16px;
+    
+    // Texto de información (e.g. "Mostrando 11-20 de 120 elementos")
+    .paginator-info {
+        @include font-montserrat;
+        font-size: $font-sm;
+        font-weight: $font-medium;
+        color: $text;
+        opacity: 0.7;
+    }
+
+    // Grupo de botones del paginador (Anterior, Números, Siguiente)
+    .paginator-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    // Estilo común para los botones numéricos y de navegación
+    .page-btn {
+        @include flex-center;
+        @include size(40px); // Botones cuadrados perfectos
+        background-color: $background;
+        border: 1px solid $neutral-100;
+        border-radius: $radius-md;
+        color: $text;
+        font-family: 'Montserrat', sans-serif;
+        font-size: $font-sm;
+        font-weight: $font-semibold;
+        cursor: pointer;
+        @include transition;
+
+        i {
+            font-size: $font-md;
+        }
+
+        // Efecto hover para botones interactivos
+        &:hover:not(:disabled) {
+            background-color: $primary-100;
+            color: $primary;
+            border-color: $primary-300;
+            transform: translateY(-2px); // Movimiento leve en el eje Y
+        }
+
+        // Estado: Página seleccionada (Activo)
+        &.active {
+            background-color: $primary;
+            color: $white;
+            border-color: $primary;
+            box-shadow: 0 4px 10px rgba(181, 65, 244, 0.3);
+        }
+
+        // Estado: Deshabilitado (e.g. "Anterior" en página 1)
+        &:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background-color: $neutral-50;
+            border-color: $neutral-100;
+        }
+    }
+
+    // Indicador de omisión de páginas intermedias (...)
+    .page-ellipsis {
+        @include flex-center;
+        @include size(40px);
+        color: $neutral-300;
+        font-size: $font-sm;
+        font-weight: $font-bold;
+    }
+
+    // Selector de cantidad de registros por página
+    .paginator-pagesize {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        @include font-montserrat;
+        font-size: $font-xs;
+        font-weight: $font-semibold;
+        color: $text;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+
+        // Estilo del desplegable nativo
+        select {
+            padding: 8px 12px;
+            background-color: $background;
+            border: 1px solid $neutral-100;
+            border-radius: $radius-md;
+            color: $text;
+            font-weight: $font-medium;
+            outline: none;
+            cursor: pointer;
+            @include transition;
+
+            &:focus {
+                border-color: $primary;
+            }
+        }
+    }
+}

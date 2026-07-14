@@ -1,0 +1,14 @@
+{
+  "name": "ui-components",
+  "version": "1.0.0",
+  "description": "Biblioteca de componentes de interfaz de usuario hechos con HTML, SCSS y JS.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "sass:build": "node node_modules/sass/sass.js src/scss/main.scss src/css/main.css",
+    "sass:watch": "node node_modules/sass/sass.js src/scss/main.scss src/css/main.css --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.101.0"
+  }
+}

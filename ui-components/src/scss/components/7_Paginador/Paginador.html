@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración del Componente: Paginador</title>
+    <!-- Estilos de la biblioteca de componentes -->
+    <link rel="stylesheet" href="../../../css/main.css">
+    <!-- Iconos Boxicons para las flechas de navegación -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div class="paginator-container">
+            
+            <!-- Bloque principal del Paginador (BEM) -->
+            <div class="paginator">
+                
+                <!-- Sección 1: Información textual de registros mostrados actualmente -->
+                <div class="paginator-info" id="paginator-info-text">
+                    Mostrando 11 - 20 de 120 elementos
+                </div>
+
+                <!-- Sección 2: Botones numéricos e iconos de control de navegación -->
+                <div class="paginator-actions">
+                    <!-- Flecha para retroceder una página -->
+                    <button class="page-btn" id="prev-page" title="Página Anterior">
+                        <i class="bx bx-chevron-left"></i>
+                    </button>
+                    
+                    <!-- Páginas numéricas directas -->
+                    <button class="page-btn" data-page="1">1</button>
+                    <button class="page-btn active" data-page="2">2</button>
+                    <button class="page-btn" data-page="3">3</button>
+                    <!-- Indicador de corte de páginas intermedias -->
+                    <span class="page-ellipsis">...</span>
+                    <button class="page-btn" data-page="12">12</button>
+                    
+                    <!-- Flecha para avanzar una página -->
+                    <button class="page-btn" id="next-page" title="Página Siguiente">
+                        <i class="bx bx-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sección 3: Selector para cambiar los límites de items mostrados -->
+                <div class="paginator-pagesize">
+                    <span>Mostrar:</span>
+                    <select id="page-size-select" title="Seleccionar tamaño de página">
+                        <option value="5">5 por pág.</option>
+                        <option value="10" selected>10 por pág.</option>
+                        <option value="20">20 por pág.</option>
+                        <option value="50">50 por pág.</option>
+                    </select>
+                </div>
+
+            </div>
+            
+        </div>
+    </main>
+    <!-- Vinculación del controlador lógico del paginador -->
+    <script src="Paginador.js"></script>
+</body>
+</html>

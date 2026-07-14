@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración del Componente: Input</title>
+    <!-- Vinculación del CSS compilado de la biblioteca -->
+    <link rel="stylesheet" href="../../../css/main.css">
+    <!-- Vinculación de Boxicons CDN para los iconos del formulario -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <!-- Contenedor principal que agrupa las demostraciones de inputs -->
+        <div class="input-container">
+            
+            <!-- 1. Campo de Entrada Básico (Sin iconos, con helper-text) -->
+            <div class="form-group">
+                <label class="form-label" for="basic-input">Nombre Completo</label>
+                <div class="input-wrapper">
+                    <input class="form-input" type="text" id="basic-input" placeholder="Ej. Juan Pérez">
+                </div>
+                <span class="helper-text">Introduce tu nombre de pila y apellidos</span>
+            </div>
+
+            <!-- 2. Campo de Entrada con Icono Izquierdo (Correo Electrónico) -->
+            <div class="form-group has-icon-left">
+                <label class="form-label" for="email-input">Correo Electrónico</label>
+                <div class="input-wrapper">
+                    <i class="bx bx-envelope icon-left"></i>
+                    <input class="form-input" type="email" id="email-input" placeholder="ejemplo@correo.com">
+                </div>
+            </div>
+
+            <!-- 3. Campo de Entrada con Icono Derecho Interactivo (Contraseña con Ocular) -->
+            <div class="form-group has-icon-right">
+                <label class="form-label" for="password-input">Contraseña</label>
+                <div class="input-wrapper">
+                    <input class="form-input" type="password" id="password-input" placeholder="••••••••">
+                    <i class="bx bx-hide icon-right" style="cursor: pointer; pointer-events: auto;" id="toggle-password" title="Ver contraseña"></i>
+                </div>
+            </div>
+
+            <!-- 4. Campo de Entrada con Estado de Error / Validación Fallida -->
+            <div class="form-group has-error">
+                <label class="form-label" for="error-input">Nombre de Usuario</label>
+                <div class="input-wrapper">
+                    <i class="bx bx-user icon-left"></i>
+                    <input class="form-input" type="text" id="error-input" placeholder="usuario123" value="usu@rio!">
+                </div>
+                <span class="helper-text">El nombre de usuario contiene caracteres no permitidos como (@ o !).</span>
+            </div>
+
+            <!-- 5. Campo de Entrada Deshabilitado (Solo lectura sin edición) -->
+            <div class="form-group">
+                <label class="form-label" for="disabled-input">Código de Registro (No editable)</label>
+                <div class="input-wrapper">
+                    <input class="form-input" type="text" id="disabled-input" value="REG-99281-XYZ" disabled>
+                </div>
+            </div>
+
+            <!-- 6. Campo de Entrada con Etiqueta Flotante (Floating Label) -->
+            <div class="form-group-floating">
+                <!-- Nota: El placeholder con espacio ' ' es requerido para que funcione el truco CSS :placeholder-shown -->
+                <input class="form-input" type="text" id="floating-input" placeholder=" ">
+                <label class="floating-label" for="floating-input">Teléfono de Contacto</label>
+            </div>
+
+        </div>
+    </main>
+    <!-- Vinculación del script que añade la interactividad del ojo de contraseña -->
+    <script src="Input.js"></script>
+</body>
+</html>

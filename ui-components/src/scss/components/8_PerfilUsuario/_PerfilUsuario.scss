@@ -1,0 +1,187 @@
+@use "../../abstracts/colores" as *;
+@use "../../abstracts/mixin" as *;
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/tipografias" as *;
+
+/**
+ * ==========================================================
+ * COMPONENTE: PERFIL USUARIO (Widget & Dropdown)
+ * Estilos para widget de cabecera de usuario con menú desplegable.
+ * ==========================================================
+ */
+
+// Contenedor principal para aislar y centrar la demostración del perfil
+.profile-container {
+    @include flex-center;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background-color: $surface;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-md;
+}
+
+// Botón contenedor del perfil (Trigger)
+.profile-widget {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background-color: $background;
+    border: 1px solid $neutral-100;
+    border-radius: $radius-pill; // Diseño redondeado tipo capsula
+    cursor: pointer;
+    user-select: none;
+    @include transition;
+
+    // Resaltado visual en hover o cuando el menú está abierto
+    &:hover, &.active {
+        border-color: $primary;
+        background-color: $white;
+        box-shadow: 0 4px 12px rgba(181, 65, 244, 0.1);
+    }
+
+    // Avatar del Usuario
+    .profile-avatar-wrapper {
+        position: relative;
+        @include size(40px);
+
+        // Imagen de perfil circular
+        .profile-avatar {
+            @include size(100%);
+            border-radius: $radius-circle;
+            object-fit: cover;
+            border: 2px solid $white;
+        }
+
+        // Punto de estado de conexión (Online en verde)
+        .status-indicator {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            @include size(10px);
+            background-color: $success;
+            border: 2px solid $white;
+            border-radius: $radius-circle;
+        }
+    }
+
+    // Nombre y rol del usuario
+    .profile-info {
+        display: flex;
+        flex-direction: column;
+
+        .profile-name {
+            @include font-montserrat;
+            font-size: $font-sm;
+            font-weight: $font-semibold;
+            color: $text;
+            line-height: 1.2;
+        }
+
+        .profile-role {
+            @include font-montserrat;
+            font-size: $font-xs;
+            color: $neutral-300;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+    }
+
+    // Chevron indicador de despliegue
+    .profile-chevron {
+        font-size: $font-md;
+        color: $neutral-300;
+        @include transition;
+    }
+
+    // Rotar 180 grados si el menú está activo
+    &.active .profile-chevron {
+        transform: rotate(180deg);
+        color: $primary;
+    }
+}
+
+// Menú desplegable del Perfil
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 12px); // Posicionado con separación elegante debajo del widget
+    right: 0;
+    width: 220px;
+    background-color: $white;
+    border: 1px solid $neutral-100;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    overflow: hidden;
+    z-index: $z-dropdown;
+    
+    // Animación de despliegue suave
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    @include transition;
+
+    // Clase activa para visualización
+    &.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    // Separador sutil de secciones
+    .dropdown-divider {
+        height: 1px;
+        background-color: $neutral-50;
+        margin: 6px 0;
+    }
+
+    // Enlace o elemento del menú
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 18px;
+        color: $text;
+        text-decoration: none;
+        @include font-montserrat;
+        font-size: $font-sm;
+        font-weight: $font-medium;
+        @include transition;
+
+        i {
+            font-size: $font-md;
+            color: $neutral-300;
+            @include transition;
+        }
+
+        // Efectos al pasar el cursor
+        &:hover {
+            background-color: $background;
+            color: $primary;
+
+            i {
+                color: $primary;
+                transform: translateX(2px); // Movimiento del icono hacia la derecha
+            }
+        }
+
+        // Modificador específico para "Cerrar Sesión" (Estética de alerta o peligro)
+        &.logout {
+            color: $danger-dark;
+
+            i {
+                color: $danger;
+            }
+
+            &:hover {
+                background-color: $danger-light;
+                color: $danger-dark;
+                
+                i {
+                    color: $danger-dark;
+                }
+            }
+        }
+    }
+}

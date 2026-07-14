@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración del Componente: Search</title>
+    <!-- CSS principal del proyecto compilado -->
+    <link class="styles" rel="stylesheet" href="../../../css/main.css">
+    <!-- Iconos de Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <!-- Contenedor del buscador -->
+        <div class="search-container">
+            <div style="width: 100%; position: relative;">
+                
+                <!-- Barra de búsqueda principal -->
+                <div class="search-bar-wrapper">
+                    <!-- Icono de lupa estático -->
+                    <i class="bx bx-search search-icon"></i>
+                    
+                    <!-- Campo de texto del buscador -->
+                    <input class="search-input" type="text" id="search-input-field" placeholder="Buscar materias, docentes, tareas..." autocomplete="off">
+                    
+                    <!-- Botón para limpiar los términos (visible por JS al escribir) -->
+                    <button class="clear-btn" id="search-clear" title="Limpiar búsqueda">
+                        <i class="bx bx-x"></i>
+                    </button>
+                </div>
+
+                <!-- Dropdown interactivo con sugerencias inteligentes de búsqueda -->
+                <div class="search-suggestions" id="search-suggestions-box">
+                    <div class="suggestions-header">Búsquedas Recientes</div>
+                    
+                    <!-- Sugerencias individuales reutilizables -->
+                    <div class="suggestion-item" data-value="Matemáticas Avanzadas">
+                        <i class="bx bx-history"></i>
+                        <span>Matemáticas Avanzadas</span>
+                    </div>
+                    <div class="suggestion-item" data-value="Física Clásica">
+                        <i class="bx bx-history"></i>
+                        <span>Física Clásica</span>
+                    </div>
+                    <div class="suggestion-item" data-value="Docente María Rodríguez">
+                        <i class="bx bx-user"></i>
+                        <span>Docente María Rodríguez</span>
+                    </div>
+                    <div class="suggestion-item" data-value="Tarea de Historia de América">
+                        <i class="bx bx-detail"></i>
+                        <span>Tarea de Historia de América</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+    <!-- Vinculación de la lógica del filtrado y despliegue del buscador -->
+    <script src="Search.js"></script>
+</body>
+</html>

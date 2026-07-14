@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración del Componente: Perfil Usuario</title>
+    <!-- CSS principal compilado -->
+    <link rel="stylesheet" href="../../../css/main.css">
+    <!-- Iconos para las opciones del menú -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div class="profile-container">
+            
+            <!-- Posicionamiento relativo para anclar el dropdown bajo el disparador -->
+            <div style="position: relative;">
+                
+                <!-- Widget disparador (Trigger click) -->
+                <div class="profile-widget" id="profile-widget-trigger" title="Menú de usuario">
+                    <!-- Sección de Avatar con indicador de conexión activo -->
+                    <div class="profile-avatar-wrapper">
+                        <img class="profile-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Foto de Perfil Sofía Maldonado">
+                        <div class="status-indicator" title="Conectado"></div>
+                    </div>
+                    <!-- Información textual de identidad -->
+                    <div class="profile-info">
+                        <span class="profile-name">Sofía Maldonado</span>
+                        <span class="profile-role">Docente de Matemáticas</span>
+                    </div>
+                    <!-- Chevron de despliegue animable por CSS -->
+                    <i class="bx bx-chevron-down profile-chevron"></i>
+                </div>
+
+                <!-- Panel de navegación flotante del usuario (Dropdown) -->
+                <div class="profile-dropdown" id="profile-dropdown-menu">
+                    <!-- Opciones de navegación del perfil -->
+                    <a href="#" class="dropdown-item">
+                        <i class="bx bx-user"></i>
+                        <span>Mi Perfil</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="bx bx-cog"></i>
+                        <span>Configuración</span>
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="bx bx-message-square-detail"></i>
+                        <span>Mensajes</span>
+                    </a>
+                    
+                    <!-- Línea divisoria de categoría -->
+                    <div class="dropdown-divider"></div>
+                    
+                    <!-- Acción destructiva de cierre de sesión -->
+                    <a href="#" class="dropdown-item logout">
+                        <i class="bx bx-log-out"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </div>
+
+            </div>
+            
+        </div>
+    </main>
+    <!-- Vinculación del script interactivo para desplegar y ocultar el dropdown -->
+    <script src="PerfilUsuario.js"></script>
+</body>
+</html>
